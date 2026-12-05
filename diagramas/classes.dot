@@ -1,0 +1,42 @@
+digraph Classes {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.75, bgcolor="white", pad=0.25, label="DIAGRAMA DE CLASSES - SISTEMA DE GERENCIAMENTO DE EVENTOS ESCOLARES", labelloc=t, fontsize=18, fontname="Arial"];
+  node [shape=plain, fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#34495e", arrowsize=0.8];
+  Usuario [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#2f6690">
+   <TR><TD BGCOLOR="#dbeaf5"><B>Usuario</B></TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">- id: int</TD></TR><TR><TD ALIGN="LEFT">- nome: string</TD></TR><TR><TD ALIGN="LEFT">- email: string</TD></TR><TR><TD ALIGN="LEFT">- senhaHash: string</TD></TR><TR><TD ALIGN="LEFT">- perfil: string</TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">+ autenticar()</TD></TR>
+  </TABLE>>];
+  Aluno [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#2f6690">
+   <TR><TD BGCOLOR="#e8f3e8"><B>Aluno</B></TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">- turma: string</TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">+ inscrever()</TD></TR><TR><TD ALIGN="LEFT">+ cancelarInscricao()</TD></TR>
+  </TABLE>>];
+  Organizador [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#2f6690">
+   <TR><TD BGCOLOR="#fff0d9"><B>Organizador</B></TD></TR><HR/>
+   <TR><TD ALIGN="LEFT"> </TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">+ gerenciarEventos()</TD></TR><TR><TD ALIGN="LEFT">+ registrarPresenca()</TD></TR>
+  </TABLE>>];
+  Evento [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#2f6690">
+   <TR><TD BGCOLOR="#dbeaf5"><B>Evento</B></TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">- id: int</TD></TR><TR><TD ALIGN="LEFT">- titulo: string</TD></TR><TR><TD ALIGN="LEFT">- descricao: string</TD></TR><TR><TD ALIGN="LEFT">- local: string</TD></TR><TR><TD ALIGN="LEFT">- inicio: datetime</TD></TR><TR><TD ALIGN="LEFT">- fim: datetime</TD></TR><TR><TD ALIGN="LEFT">- vagas: int</TD></TR><TR><TD ALIGN="LEFT">- status: string</TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">+ cadastrar()</TD></TR><TR><TD ALIGN="LEFT">+ atualizar()</TD></TR><TR><TD ALIGN="LEFT">+ cancelar()</TD></TR>
+  </TABLE>>];
+  Inscricao [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#2f6690">
+   <TR><TD BGCOLOR="#f1e8f7"><B>Inscricao</B></TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">- id: int</TD></TR><TR><TD ALIGN="LEFT">- dataInscricao: datetime</TD></TR><TR><TD ALIGN="LEFT">- status: string</TD></TR><HR/>
+   <TR><TD ALIGN="LEFT">+ confirmar()</TD></TR><TR><TD ALIGN="LEFT">+ cancelar()</TD></TR><TR><TD ALIGN="LEFT">+ registrarPresenca()</TD></TR>
+  </TABLE>>];
+  Usuario -> Aluno [arrowhead=empty, label="especialização"];
+  Usuario -> Organizador [arrowhead=empty, label="especialização"];
+  Organizador -> Evento [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", labeldistance=1.5];
+  Aluno -> Inscricao [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", labeldistance=1.5];
+  Evento -> Inscricao [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", labeldistance=1.5];
+  {rank=same; Aluno; Organizador;}
+  {rank=same; Evento; Inscricao;}
+}

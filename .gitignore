@@ -1,0 +1,7 @@
+# Configurações locais e arquivos temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

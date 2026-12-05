@@ -1,0 +1,34 @@
+digraph CasosDeUso {
+  graph [rankdir=LR, splines=true, nodesep=0.35, ranksep=0.65, bgcolor="white", pad=0.25, label="DIAGRAMA DE CASOS DE USO - SISTEMA DE GERENCIAMENTO DE EVENTOS ESCOLARES", labelloc=t, fontsize=18, fontname="Arial"];
+  node [fontname="Arial", fontsize=10, color="#243447", fontcolor="#17212b"];
+  edge [fontname="Arial", fontsize=9, color="#506273", arrowsize=0.7];
+  aluno [shape=plaintext, label="  O\n /|\\\n / \\ \nALUNO", fontsize=11];
+  org [shape=plaintext, label="  O\n /|\\\n / \\ \nORGANIZADOR", fontsize=11];
+  subgraph cluster_sistema {
+    label="Sistema de Gerenciamento de Eventos Escolares"; color="#2f6690"; penwidth=1.5; style="rounded"; fontname="Arial"; fontsize=12;
+    node [shape=ellipse, style="filled", fillcolor="#edf4fa", margin="0.12,0.08"];
+    login [label="Autenticar-se"];
+    consultar [label="Consultar eventos"];
+    inscrever [label="Realizar inscrição"];
+    cancelar_insc [label="Cancelar inscrição"];
+    minhas [label="Consultar minhas inscrições"];
+    validar [label="Validar disponibilidade\nde vagas"];
+    cadastrar [label="Cadastrar evento"];
+    editar [label="Editar evento"];
+    cancelar_evento [label="Cancelar evento"];
+    listar [label="Visualizar inscritos"];
+    presenca [label="Registrar presença"];
+  }
+  aluno -> login [dir=none];
+  aluno -> consultar [dir=none];
+  aluno -> inscrever [dir=none];
+  aluno -> cancelar_insc [dir=none];
+  aluno -> minhas [dir=none];
+  org -> login [dir=none];
+  org -> cadastrar [dir=none];
+  org -> editar [dir=none];
+  org -> cancelar_evento [dir=none];
+  org -> listar [dir=none];
+  org -> presenca [dir=none];
+  inscrever -> validar [style=dashed, label="<<include>>", arrowhead=vee];
+}
